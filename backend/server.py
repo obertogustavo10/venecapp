@@ -304,7 +304,12 @@ async def get_store_categories(slug: str):
 @app.post("/api/orders")
 async def create_order(order: OrderCreate):
     # Verify store exists
-    store = stores_collection.find_one({"_id": order.store_id})
+    try:
+        store_id = ObjectId(order.store_id) if len(order.store_id) == 24 else order.store_id
+        store = stores_collection.find_one({"_id": store_id})
+    except:
+        store = stores_collection.find_one({"_id": order.store_id})
+    
     if not store:
         raise HTTPException(status_code=404, detail="Store not found")
     
