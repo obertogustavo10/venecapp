@@ -183,7 +183,12 @@ async def update_store(store_id: str, store_update: StoreUpdate):
 @app.post("/api/products")
 async def create_product(product: ProductCreate):
     # Verify store exists
-    store = stores_collection.find_one({"_id": product.store_id})
+    try:
+        store_id = ObjectId(product.store_id) if len(product.store_id) == 24 else product.store_id
+        store = stores_collection.find_one({"_id": store_id})
+    except:
+        store = stores_collection.find_one({"_id": product.store_id})
+    
     if not store:
         raise HTTPException(status_code=404, detail="Store not found")
     
