@@ -168,8 +168,9 @@ class MultiTenantEcommerceAPITester:
 
     def test_create_order(self):
         """Test order creation"""
+        # Use the mi-tienda store ID
         order_data = {
-            "store_id": "1",  # Using mock store ID
+            "store_id": "689a16f41cb90a64e65c3184",  # mi-tienda store ID
             "customer_name": "Test Customer",
             "customer_phone": "1234567890",
             "customer_email": "test@example.com",
