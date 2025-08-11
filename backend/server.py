@@ -351,7 +351,12 @@ async def generate_whatsapp_message(order_id: str):
     if not order:
         raise HTTPException(status_code=404, detail="Order not found")
     
-    store = stores_collection.find_one({"_id": order["store_id"]})
+    try:
+        store_id = ObjectId(order["store_id"]) if len(order["store_id"]) == 24 else order["store_id"]
+        store = stores_collection.find_one({"_id": store_id})
+    except:
+        store = stores_collection.find_one({"_id": order["store_id"]})
+    
     if not store:
         raise HTTPException(status_code=404, detail="Store not found")
     
